@@ -1,0 +1,21 @@
+CREATE TABLE DrafEntity (
+    id INTEGER NOT NULL PRIMARY KEY CHECK (id = 1),
+    nama TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    bahan TEXT NOT NULL,
+    langkah TEXT NOT NULL,
+    waktuMasak TEXT NOT NULL,
+    estimasiBiaya TEXT NOT NULL,
+    porsi TEXT NOT NULL,
+    alatMasak TEXT NOT NULL,
+    kategoriId INTEGER NOT NULL
+);
+
+ambilDraf:
+SELECT * FROM DrafEntity WHERE id = 1;
+
+simpanDraf:
+INSERT OR REPLACE INTO DrafEntity VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+hapusDraf:
+DELETE FROM DrafEntity;
