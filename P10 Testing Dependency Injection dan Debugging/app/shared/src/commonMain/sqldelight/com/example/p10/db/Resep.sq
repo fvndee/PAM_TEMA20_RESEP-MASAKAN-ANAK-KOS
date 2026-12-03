@@ -1,0 +1,31 @@
+CREATE TABLE ResepEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    nama TEXT NOT NULL,
+    deskripsi TEXT NOT NULL,
+    bahan TEXT NOT NULL,
+    langkah TEXT NOT NULL,
+    waktuMasakMenit INTEGER NOT NULL,
+    estimasiBiaya INTEGER NOT NULL,
+    porsi INTEGER NOT NULL,
+    alatMasak TEXT NOT NULL,
+    kategoriId INTEGER NOT NULL,
+    kategoriNama TEXT NOT NULL,
+    kategoriDeskripsi TEXT NOT NULL,
+    status TEXT NOT NULL,
+    fotoUrl TEXT
+);
+
+semua:
+SELECT * FROM ResepEntity ORDER BY id DESC;
+
+byId:
+SELECT * FROM ResepEntity WHERE id = ?;
+
+simpan:
+INSERT OR REPLACE INTO ResepEntity VALUES ?;
+
+ubahStatus:
+UPDATE ResepEntity SET status = ? WHERE id = ?;
+
+hapusSemua:
+DELETE FROM ResepEntity;
